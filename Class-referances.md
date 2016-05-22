@@ -1,20 +1,20 @@
 ## Classes
 
 <dl>
+<dt><a href="#Editor">Editor</a> ⇐ <code><a href="#Observable">Observable</a></code></dt>
+<dd><p>this class is creating editor object</p>
+</dd>
 <dt><a href="#Char_Class_Generator">Char_Class_Generator</a></dt>
 <dd><p>this class is returning string for elements class</p>
 </dd>
-<dt><a href="#Editor">Editor</a> ⇐ <code><a href="#Observable">Observable</a></code></dt>
-<dd><p>this class is creating editor object</p>
+<dt><a href="#Observable">Observable</a></dt>
+<dd><p>standart subject for obsrver</p>
 </dd>
 <dt><a href="#Key_Scope">Key_Scope</a></dt>
 <dd><p>it singelton which contain current key combinations</p>
 </dd>
 <dt><a href="#Module">Module</a></dt>
 <dd><p>it is solution that helps to create additional mudules more easy and implement it to application</p>
-</dd>
-<dt><a href="#Observable">Observable</a></dt>
-<dd><p>standart subject for obsrver</p>
 </dd>
 </dl>
 
@@ -43,6 +43,15 @@
 </dd>
 <dt><a href="#generate">generate()</a></dt>
 <dd><p>builder function</p>
+</dd>
+<dt><a href="#subscribe">subscribe(observer)</a></dt>
+<dd><p>for subscribing observers</p>
+</dd>
+<dt><a href="#unsubscribe">unsubscribe(observer)</a></dt>
+<dd><p>for unsubscribing observers</p>
+</dd>
+<dt><a href="#publish">publish(data, counter)</a></dt>
+<dd><p>calling observers constructors</p>
 </dd>
 <dt><a href="#Key_Observer">Key_Observer()</a></dt>
 <dd><p>OBSERVERS</p>
@@ -74,25 +83,8 @@
 <dt><a href="#setOptions">setOptions(user_options)</a></dt>
 <dd><p>adding arguments before function will be initialized</p>
 </dd>
-<dt><a href="#subscribe">subscribe(observer)</a></dt>
-<dd><p>for subscribing observers</p>
-</dd>
-<dt><a href="#unsubscribe">unsubscribe(observer)</a></dt>
-<dd><p>for unsubscribing observers</p>
-</dd>
-<dt><a href="#publish">publish(data, counter)</a></dt>
-<dd><p>calling observers constructors</p>
-</dd>
 </dl>
 
-<a name="Char_Class_Generator"></a>
-
-## Char_Class_Generator
-this class is returning string for elements class
-
-**Kind**: global class  
-**Author:** Ivan Kaduk  
-**Copyright**: Ivan Kaduk 2016.  
 <a name="Editor"></a>
 
 ## Editor ⇐ <code>[Observable](#Observable)</code>
@@ -115,6 +107,20 @@ this class is creating editor object
 ```js
 var spoiler = new Spoiler('spoiler','opened', 1);
 ```
+<a name="Char_Class_Generator"></a>
+
+## Char_Class_Generator
+this class is returning string for elements class
+
+**Kind**: global class  
+**Author:** Ivan Kaduk  
+**Copyright**: Ivan Kaduk 2016.  
+<a name="Observable"></a>
+
+## Observable
+standart subject for obsrver
+
+**Kind**: global class  
 <a name="Key_Scope"></a>
 
 ## Key_Scope
@@ -132,12 +138,6 @@ it is solution that helps to create additional mudules more easy and implement i
 **Kind**: global class  
 **Author:** Ivan Kaduk  
 **Copyright**: Ivan Kaduk 2016.  
-<a name="Observable"></a>
-
-## Observable
-standart subject for obsrver
-
-**Kind**: global class  
 <a name="backspase"></a>
 
 ## backspase
@@ -196,6 +196,43 @@ builder function
 
 **Kind**: global function  
 **Access:** public  
+<a name="subscribe"></a>
+
+## subscribe(observer)
+for subscribing observers
+
+**Kind**: global function  
+**Access:** public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans |
+
+<a name="unsubscribe"></a>
+
+## unsubscribe(observer)
+for unsubscribing observers
+
+**Kind**: global function  
+**Access:** public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans |
+
+<a name="publish"></a>
+
+## publish(data, counter)
+calling observers constructors
+
+**Kind**: global function  
+**Access:** public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| data | <code>Object</code> | some objects collection to do some actions with |
+| counter | <code>int</code> | index of sub object in data collection |
+
 <a name="Key_Observer"></a>
 
 ## Key_Observer()
@@ -293,40 +330,3 @@ adding arguments before function will be initialized
 | Param | Type | Description |
 | --- | --- | --- |
 | user_options | <code>Array</code> | array of arguments for function |
-
-<a name="subscribe"></a>
-
-## subscribe(observer)
-for subscribing observers
-
-**Kind**: global function  
-**Access:** public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans |
-
-<a name="unsubscribe"></a>
-
-## unsubscribe(observer)
-for unsubscribing observers
-
-**Kind**: global function  
-**Access:** public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans |
-
-<a name="publish"></a>
-
-## publish(data, counter)
-calling observers constructors
-
-**Kind**: global function  
-**Access:** public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| data | <code>Object</code> | some objects collection to do some actions with |
-| counter | <code>int</code> | index of sub object in data collection |

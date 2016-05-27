@@ -128,6 +128,34 @@ this module need to emulate "backspase" key features
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
+<a name="divide"></a>
+
+## .divide(word) ⇒ <code>String</code>
+separating word to a single characters in container
+
+**Kind**: instance function  
+**Returns**: <code>String</code> - - string with html code that containe separated characters  
+**Access:** public  
+**Mamberof**: Divider  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| word | <code>Object</code> | container that contain string with word that must be exploded |
+
+<a name="concat"></a>
+
+## .concat(word) ⇒ <code>String</code>
+joining all separate characters to a one string
+
+**Kind**: instance function  
+**Returns**: <code>String</code> - - string with word  
+**Access:** public  
+**Mamberof**: Divider  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| word | <code>Object</code> | container that contain separated characters with word that must be exploded |
+
 <a name="mainClass"></a>
 
 ## ~mainClass(user_char)
@@ -323,32 +351,4 @@ adding arguments before function will be initialized
 | Param | Type | Description |
 | --- | --- | --- |
 | user_options | <code>Array</code> | array of arguments for function |
-
-<a name="divide"></a>
-
-## ~divide(word) ⇒ <code>String</code>
-separating word to a single characters in container
-
-**Kind**: inner function  
-**Returns**: <code>String</code> - - string with html code that containe separated characters  
-**Access:** public  
-**Mamberof**: Divider  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| word | <code>Object</code> | container that contain string with word that must be exploded |
-
-<a name="concat"></a>
-
-## ~concat(word) ⇒ <code>String</code>
-joining all separate characters to a one string
-
-**Kind**: inner function  
-**Returns**: <code>String</code> - - string with word  
-**Access:** public  
-**Mamberof**: Divider  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| word | <code>Object</code> | container that contain separated characters with word that must be exploded |
 

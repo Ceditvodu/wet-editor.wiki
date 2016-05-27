@@ -27,9 +27,6 @@
 ## Members
 
 <dl>
-<dt><a href="#first">first</a></dt>
-<dd><p>MAIN SCRIPT</p>
-</dd>
 <dt><a href="#backspase">backspase</a></dt>
 <dd><p>this module need to emulate &quot;backspase&quot; key features</p>
 </dd>
@@ -185,12 +182,6 @@ this class is need to separating character by character or to concate them into 
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
-<a name="first"></a>
-
-## first
-MAIN SCRIPT
-
-**Kind**: global variable  
 <a name="backspase"></a>
 
 ## backspase

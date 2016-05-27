@@ -19,11 +19,17 @@
 <dt><a href="#Module">Module</a></dt>
 <dd><p>it is solution that helps to create additional mudules more easy and implement it to application</p>
 </dd>
+<dt><a href="#Divider">Divider</a></dt>
+<dd><p>this class is need to separating character by character or to concate them into one word</p>
+</dd>
 </dl>
 
 ## Members
 
 <dl>
+<dt><a href="#first">first</a></dt>
+<dd><p>MAIN SCRIPT</p>
+</dd>
 <dt><a href="#backspase">backspase</a></dt>
 <dd><p>this module need to emulate &quot;backspase&quot; key features</p>
 </dd>
@@ -83,6 +89,12 @@
 <dt><a href="#setOptions">setOptions(user_options)</a></dt>
 <dd><p>adding arguments before function will be initialized</p>
 </dd>
+<dt><a href="#divide">divide(word)</a> ⇒ <code>String</code></dt>
+<dd><p>separating word to a single characters in container</p>
+</dd>
+<dt><a href="#concat">concat(word)</a> ⇒ <code>String</code></dt>
+<dd><p>joining all separate characters to a one string</p>
+</dd>
 </dl>
 
 <a name="Editor"></a>
@@ -94,6 +106,7 @@ this class is creating editor object
 **Extends:** <code>[Observable](#Observable)</code>  
 **Version**: 1.0.0  
 **Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
 <a name="new_Editor_new"></a>
 
@@ -114,6 +127,7 @@ this class is returning string for elements class
 
 **Kind**: global class  
 **Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
 <a name="Observable"></a>
 
@@ -128,6 +142,7 @@ it is reaction of observer on key event
 
 **Kind**: global class  
 **Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
 <a name="new_Key_Observer_new"></a>
 
@@ -149,6 +164,7 @@ it singelton which contain current key combinations
 **Kind**: global class  
 **Version**: 1.0.0  
 **Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
 <a name="Module"></a>
 
@@ -157,7 +173,24 @@ it is solution that helps to create additional mudules more easy and implement i
 
 **Kind**: global class  
 **Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
+<a name="Divider"></a>
+
+## Divider
+this class is need to separating character by character or to concate them into one word
+
+**Kind**: global class  
+**Version**: 1.0.0  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
+<a name="first"></a>
+
+## first
+MAIN SCRIPT
+
+**Kind**: global variable  
 <a name="backspase"></a>
 
 ## backspase
@@ -165,6 +198,7 @@ this module need to emulate "backspase" key features
 
 **Kind**: global variable  
 **Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
 <a name="mainClass"></a>
 
@@ -344,4 +378,30 @@ adding arguments before function will be initialized
 | Param | Type | Description |
 | --- | --- | --- |
 | user_options | <code>Array</code> | array of arguments for function |
+
+<a name="divide"></a>
+
+## divide(word) ⇒ <code>String</code>
+separating word to a single characters in container
+
+**Kind**: global function  
+**Returns**: <code>String</code> - - string with html code that containe separated characters  
+**Access:** public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| word | <code>Object</code> | container that contain string with word that must be exploded |
+
+<a name="concat"></a>
+
+## concat(word) ⇒ <code>String</code>
+joining all separate characters to a one string
+
+**Kind**: global function  
+**Returns**: <code>String</code> - - string with word  
+**Access:** public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| word | <code>Object</code> | container that contain separated characters with word that must be exploded |
 

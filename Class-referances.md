@@ -4,39 +4,23 @@
 <dt><a href="#Editor">Editor</a> ⇐ <code><a href="#Observable">Observable</a></code></dt>
 <dd><p>this class is creating editor object</p>
 </dd>
-<dt><a href="#Editor">Editor</a></dt>
-<dd></dd>
 <dt><a href="#Char_Class_Generator">Char_Class_Generator</a></dt>
-<dd></dd>
+<dd><p>this class is returning string for elements class</p>
+</dd>
 <dt><a href="#Observable">Observable</a></dt>
-<dd></dd>
+<dd><p>standart subject for obsrver</p>
+</dd>
 <dt><a href="#Key_Observer">Key_Observer</a></dt>
-<dd></dd>
+<dd><p>it is reaction of observer on key event</p>
+</dd>
 <dt><a href="#Key_Scope">Key_Scope</a></dt>
-<dd></dd>
+<dd><p>it singelton which contain current key combinations</p>
+</dd>
 <dt><a href="#Module">Module</a></dt>
-<dd></dd>
+<dd><p>it is solution that helps to create additional mudules more easy and implement it to application</p>
+</dd>
 <dt><a href="#Divider">Divider</a></dt>
-<dd></dd>
-</dl>
-
-## Objects
-
-<dl>
-<dt><a href="#Char_Class_Generator">Char_Class_Generator</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Observable">Observable</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Key_Observer">Key_Observer</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Key_Scope">Key_Scope</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Module">Module</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Divider">Divider</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#backspace">backspace</a> : <code>object</code></dt>
-<dd><p>this module need to emulate &quot;backspase&quot; key features</p>
+<dd><p>this class is need to separating character by character or to concate them into one word</p>
 </dd>
 </dl>
 
@@ -64,52 +48,6 @@ this class is creating editor object
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
-
-* [Editor](#Editor) ⇐ <code>[Observable](#Observable)</code>
-    * [.editor_name](#Editor+editor_name)
-    * [.container](#Editor+container)
-    * [.work_space](#Editor+work_space)
-    * [.symbol_buffer](#Editor+symbol_buffer)
-    * [.console](#Editor+console)
-    * [.line](#Editor+line)
-    * [.current_line](#Editor+current_line)
-    * [new Editor(className)](#new_Editor_new)
-
-<a name="Editor+editor_name"></a>
-
-### editor.editor_name
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+container"></a>
-
-### editor.container
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+work_space"></a>
-
-### editor.work_space
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+symbol_buffer"></a>
-
-### editor.symbol_buffer
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+console"></a>
-
-### editor.console
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+line"></a>
-
-### editor.line
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+current_line"></a>
-
-### editor.current_line
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
 <a name="new_Editor_new"></a>
 
 ### new Editor(className)
@@ -121,89 +59,16 @@ this class is creating editor object
 **Example**  
 ```js
 var spoiler = new Spoiler('spoiler','opened', 1);
-```
-<a name="Editor"></a>
-
-## Editor
-**Kind**: global class  
-
-* [Editor](#Editor)
-    * [.editor_name](#Editor+editor_name)
-    * [.container](#Editor+container)
-    * [.work_space](#Editor+work_space)
-    * [.symbol_buffer](#Editor+symbol_buffer)
-    * [.console](#Editor+console)
-    * [.line](#Editor+line)
-    * [.current_line](#Editor+current_line)
-    * [new Editor(className)](#new_Editor_new)
-
-<a name="Editor+editor_name"></a>
-
-### editor.editor_name
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+container"></a>
-
-### editor.container
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+work_space"></a>
-
-### editor.work_space
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+symbol_buffer"></a>
-
-### editor.symbol_buffer
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+console"></a>
-
-### editor.console
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+line"></a>
-
-### editor.line
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="Editor+current_line"></a>
-
-### editor.current_line
-**Kind**: instance property of <code>[Editor](#Editor)</code>  
-**Access:** public  
-<a name="new_Editor_new"></a>
-
-### new Editor(className)
-
-| Param | Type | Description |
-| --- | --- | --- |
-| className | <code>String</code> | class of div wich containe spoiler child elements. |
-
-**Example**  
-```js
-var spoiler = new Spoiler('spoiler','opened', 1);
-```
-<a name="Char_Class_Generator"></a>
-
-## Char_Class_Generator : <code>object</code>
-**Kind**: global namespace  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-**Example**  
-```js
-class_generator
-						.setPrefix('wet-')
-						.mainClass(data.symbol_buffer[index].value)
-						.space()
-						.subClass(data.symbol_buffer[index].value)
-						.generate() 
 ```
 <a name="Char_Class_Generator"></a>
 
 ## Char_Class_Generator
+this class is returning string for elements class
+
 **Kind**: global class  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
 <a name="mainClass"></a>
 
 ## ~mainClass(user_char)
@@ -261,15 +126,9 @@ builder function
 **Mamberof**: Char_Class_Generator  
 <a name="Observable"></a>
 
-## Observable : <code>object</code>
-**Kind**: global namespace  
-**Example**  
-```js
-this.subscribe({some observer});
-```
-<a name="Observable"></a>
-
 ## Observable
+standart subject for obsrver
+
 **Kind**: global class  
 <a name="unsubscribe"></a>
 
@@ -300,11 +159,16 @@ calling observers constructors
 
 <a name="Key_Observer"></a>
 
-## Key_Observer : <code>object</code>
-**Kind**: global namespace  
+## Key_Observer
+it is reaction of observer on key event
+
+**Kind**: global class  
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
+<a name="new_Key_Observer_new"></a>
+
+### new Key_Observer(data, scope, index, event, condition)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -314,26 +178,16 @@ calling observers constructors
 | event | <code>event</code> | object that contain event data |
 | condition | <code>String</code> | condition of key: pressed or released |
 
-<a name="Key_Observer"></a>
-
-## Key_Observer
-**Kind**: global class  
 <a name="Key_Scope"></a>
 
-## Key_Scope : <code>object</code>
-**Kind**: global namespace  
+## Key_Scope
+it singelton which contain current key combinations
+
+**Kind**: global class  
 **Version**: 1.0.0  
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
-**Example**  
-```js
-var key_scope = Key_Scope.getInstance();
-```
-<a name="Key_Scope"></a>
-
-## Key_Scope
-**Kind**: global class  
 <a name="keyDown"></a>
 
 ## ~keyDown(e)
@@ -388,25 +242,22 @@ refreshing key map
 **Mamberof**: Key_Scope  
 <a name="Module"></a>
 
-## Module : <code>object</code>
-**Kind**: global namespace  
+## Module
+it is solution that helps to create additional mudules more easy and implement it to application
+
+**Kind**: global class  
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
-**Example**  
-```js
-Module.getInstance().modules_name = function(options)
-                    {
-                        // some code
-                    }
+<a name="Module+backspase"></a>
 
-                    var module = new Module.getInstance();
-                    module.addFunction('8', 'modules_name');
-```
-<a name="Module"></a>
+### module.backspase()
+this module need to emulate "backspase" key features
 
-## Module
-**Kind**: global class  
+**Kind**: instance method of <code>[Module](#Module)</code>  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
 <a name="addFunction"></a>
 
 ## ~addFunction(key_combination, function_name)
@@ -458,20 +309,14 @@ adding arguments before function will be initialized
 
 <a name="Divider"></a>
 
-## Divider : <code>object</code>
-**Kind**: global namespace  
+## Divider
+this class is need to separating character by character or to concate them into one word
+
+**Kind**: global class  
 **Version**: 1.0.0  
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
-**Example**  
-```js
-word.innerHTML = divider.concat(word);
-```
-<a name="Divider"></a>
-
-## Divider
-**Kind**: global class  
 <a name="divide"></a>
 
 ## ~divide(word) ⇒ <code>String</code>
@@ -498,12 +343,3 @@ joining all separate characters to a one string
 | --- | --- | --- |
 | word | <code>Object</code> | container that contain separated characters with word that must be exploded |
 
-<a name="backspace"></a>
-
-## backspace : <code>object</code>
-this module need to emulate "backspase" key features
-
-**Kind**: global namespace  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  

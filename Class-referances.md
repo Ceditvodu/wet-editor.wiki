@@ -3,22 +3,35 @@
 <dl>
 <dt><a href="#Editor">Editor</a> : <code>object</code></dt>
 <dd></dd>
-<dt><a href="#backspace">backspace</a> : <code>object</code></dt>
-<dd><p>this module need to emulate &quot;backspase&quot; key features</p>
-</dd>
-<dt><a href="#Divider">Divider</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Module">Module</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Key_Scope">Key_Scope</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Key_Observer">Key_Observer</a> : <code>object</code></dt>
+<dt><a href="#Char_Class_Generator">Char_Class_Generator</a> : <code>object</code></dt>
 <dd></dd>
 <dt><a href="#Observable">Observable</a> : <code>object</code></dt>
 <dd></dd>
-<dt><a href="#Char_Class_Generator">Char_Class_Generator</a> : <code>object</code></dt>
+<dt><a href="#Key_Observer">Key_Observer</a> : <code>object</code></dt>
 <dd></dd>
+<dt><a href="#Key_Scope">Key_Scope</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#Module">Module</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#Divider">Divider</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#backspace">backspace</a> : <code>object</code></dt>
+<dd><p>this module need to emulate &quot;backspase&quot; key features</p>
+</dd>
 </dl>
+
+<a name="subscribe"></a>
+
+## ~subscribe(observer)
+for subscribing observers
+
+**Kind**: inner function  
+**Access:** public  
+**Mamberof**: Observable  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans |
 
 <a name="Editor"></a>
 
@@ -38,80 +51,6 @@
 ```js
 var spoiler = new Spoiler('spoiler','opened', 1);
 ```
-<a name="backspace"></a>
-
-## backspace : <code>object</code>
-this module need to emulate "backspase" key features
-
-**Kind**: global namespace  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-<a name="Divider"></a>
-
-## Divider : <code>object</code>
-**Kind**: global namespace  
-**Version**: 1.0.0  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-**Example**  
-```js
-word.innerHTML = divider.concat(word);
-```
-<a name="Module"></a>
-
-## Module : <code>object</code>
-**Kind**: global namespace  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-**Example**  
-```js
-Module.getInstance().modules_name = function(options)
-                    {
-                        // some code
-                    }
-
-                    var module = new Module.getInstance();
-                    module.addFunction('8', 'modules_name');
-```
-<a name="Key_Scope"></a>
-
-## Key_Scope : <code>object</code>
-**Kind**: global namespace  
-**Version**: 1.0.0  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-**Example**  
-```js
-var key_scope = Key_Scope.getInstance();
-```
-<a name="Key_Observer"></a>
-
-## Key_Observer : <code>object</code>
-**Kind**: global namespace  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| data | <code>[Editor](#Editor)</code> | getting main object |
-| scope | <code>[Key_Scope](#Key_Scope)</code> | key map singelton |
-| index | <code>int</code> | index of current active editor element |
-| event | <code>event</code> | object that contain event data |
-| condition | <code>String</code> | condition of key: pressed or released |
-
-<a name="Observable"></a>
-
-## Observable : <code>object</code>
-**Kind**: global namespace  
-**Example**  
-```js
-this.subscribe({some observer});
-```
 <a name="Char_Class_Generator"></a>
 
 ## Char_Class_Generator : <code>object</code>
@@ -128,14 +67,53 @@ class_generator
 						.subClass(data.symbol_buffer[index].value)
 						.generate() 
 ```
-<a name="clearKeyMap"></a>
+<a name="mainClass"></a>
 
-## ~clearKeyMap()
-refreshing key map
+## ~mainClass(user_char)
+adding main class
 
 **Kind**: inner function  
 **Access:** public  
-**Mamberof**: Key_Scope  
+**Mamberof**: Char_Class_Generator  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| user_char | <code>String</code> | char from cher buffer |
+
+<a name="subClass"></a>
+
+## ~subClass(user_char)
+adding subclass to main
+
+**Kind**: inner function  
+**Access:** public  
+**Mamberof**: Char_Class_Generator  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| user_char | <code>String</code> | char from cher buffer |
+
+<a name="setPrefix"></a>
+
+## ~setPrefix(user_prefix)
+setting prefix, which will be adding to every class
+
+**Kind**: inner function  
+**Access:** public  
+**Mamberof**: Char_Class_Generator  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| user_prefix | <code>String</code> | prefix for class |
+
+<a name="space"></a>
+
+## ~space()
+addpace between classes
+
+**Kind**: inner function  
+**Access:** public  
+**Mamberof**: Char_Class_Generator  
 <a name="generate"></a>
 
 ## ~generate()
@@ -144,6 +122,27 @@ builder function
 **Kind**: inner function  
 **Access:** public  
 **Mamberof**: Char_Class_Generator  
+<a name="Observable"></a>
+
+## Observable : <code>object</code>
+**Kind**: global namespace  
+**Example**  
+```js
+this.subscribe({some observer});
+```
+<a name="unsubscribe"></a>
+
+## ~unsubscribe(observer)
+for unsubscribing observers
+
+**Kind**: inner function  
+**Access:** public  
+**Mamberof**: Observable  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans |
+
 <a name="publish"></a>
 
 ## ~publish(data, counter)
@@ -158,27 +157,34 @@ calling observers constructors
 | data | <code>Object</code> | some objects collection to do some actions with |
 | counter | <code>int</code> | index of sub object in data collection |
 
-<a name="space"></a>
+<a name="Key_Observer"></a>
 
-## ~space()
-addpace between classes
-
-**Kind**: inner function  
-**Access:** public  
-**Mamberof**: Char_Class_Generator  
-<a name="setPrefix"></a>
-
-## ~setPrefix(user_prefix)
-setting prefix, which will be adding to every class
-
-**Kind**: inner function  
-**Access:** public  
-**Mamberof**: Char_Class_Generator  
+## Key_Observer : <code>object</code>
+**Kind**: global namespace  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| user_prefix | <code>String</code> | prefix for class |
+| data | <code>[Editor](#Editor)</code> | getting main object |
+| scope | <code>[Key_Scope](#Key_Scope)</code> | key map singelton |
+| index | <code>int</code> | index of current active editor element |
+| event | <code>event</code> | object that contain event data |
+| condition | <code>String</code> | condition of key: pressed or released |
 
+<a name="Key_Scope"></a>
+
+## Key_Scope : <code>object</code>
+**Kind**: global namespace  
+**Version**: 1.0.0  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
+**Example**  
+```js
+var key_scope = Key_Scope.getInstance();
+```
 <a name="keyDown"></a>
 
 ## ~keyDown(e)
@@ -223,32 +229,31 @@ return key map like a string
 **Returns**: <code>String</code> - - key map content  
 **Access:** public  
 **Mamberof**: Key_Scope  
-<a name="unsubscribe"></a>
+<a name="clearKeyMap"></a>
 
-## ~unsubscribe(observer)
-for unsubscribing observers
-
-**Kind**: inner function  
-**Access:** public  
-**Mamberof**: Observable  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans |
-
-<a name="subClass"></a>
-
-## ~subClass(user_char)
-adding subclass to main
+## ~clearKeyMap()
+refreshing key map
 
 **Kind**: inner function  
 **Access:** public  
-**Mamberof**: Char_Class_Generator  
+**Mamberof**: Key_Scope  
+<a name="Module"></a>
 
-| Param | Type | Description |
-| --- | --- | --- |
-| user_char | <code>String</code> | char from cher buffer |
+## Module : <code>object</code>
+**Kind**: global namespace  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
+**Example**  
+```js
+Module.getInstance().modules_name = function(options)
+                    {
+                        // some code
+                    }
 
+                    var module = new Module.getInstance();
+                    module.addFunction('8', 'modules_name');
+```
 <a name="addFunction"></a>
 
 ## ~addFunction(key_combination, function_name)
@@ -298,19 +303,18 @@ adding arguments before function will be initialized
 | --- | --- | --- |
 | user_options | <code>Array</code> | array of arguments for function |
 
-<a name="mainClass"></a>
+<a name="Divider"></a>
 
-## ~mainClass(user_char)
-adding main class
-
-**Kind**: inner function  
-**Access:** public  
-**Mamberof**: Char_Class_Generator  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| user_char | <code>String</code> | char from cher buffer |
-
+## Divider : <code>object</code>
+**Kind**: global namespace  
+**Version**: 1.0.0  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
+**Example**  
+```js
+word.innerHTML = divider.concat(word);
+```
 <a name="divide"></a>
 
 ## ~divide(word) ⇒ <code>String</code>
@@ -337,16 +341,12 @@ joining all separate characters to a one string
 | --- | --- | --- |
 | word | <code>Object</code> | container that contain separated characters with word that must be exploded |
 
-<a name="subscribe"></a>
+<a name="backspace"></a>
 
-## ~subscribe(observer)
-for subscribing observers
+## backspace : <code>object</code>
+this module need to emulate "backspase" key features
 
-**Kind**: inner function  
-**Access:** public  
-**Mamberof**: Observable  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans |
-
+**Kind**: global namespace  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  

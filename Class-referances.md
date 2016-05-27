@@ -1,11 +1,18 @@
+## Classes
+
+<dl>
+<dt><a href="#Editor">Editor</a></dt>
+<dd></dd>
+</dl>
+
 ## Objects
 
 <dl>
+<dt><a href="#Observable">Observable</a> : <code>object</code></dt>
+<dd></dd>
 <dt><a href="#Editor">Editor</a> : <code>object</code></dt>
 <dd></dd>
 <dt><a href="#Char_Class_Generator">Char_Class_Generator</a> : <code>object</code></dt>
-<dd></dd>
-<dt><a href="#Observable">Observable</a> : <code>object</code></dt>
 <dd></dd>
 <dt><a href="#Key_Observer">Key_Observer</a> : <code>object</code></dt>
 <dd></dd>
@@ -20,19 +27,14 @@
 </dd>
 </dl>
 
-<a name="subscribe"></a>
+<a name="Observable"></a>
 
-## ~subscribe(observer)
-for subscribing observers
-
-**Kind**: inner function  
-**Access:** public  
-**Mamberof**: Observable  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans |
-
+## Observable : <code>object</code>
+**Kind**: global namespace  
+**Example**  
+```js
+this.subscribe({some observer});
+```
 <a name="Editor"></a>
 
 ## Editor : <code>object</code>
@@ -51,6 +53,51 @@ for subscribing observers
 ```js
 var spoiler = new Spoiler('spoiler','opened', 1);
 ```
+
+* [Editor](#Editor) : <code>object</code>
+    * [.editor_name](#Editor+editor_name)
+    * [.container](#Editor+container)
+    * [.work_space](#Editor+work_space)
+    * [.symbol_buffer](#Editor+symbol_buffer)
+    * [.console](#Editor+console)
+    * [.line](#Editor+line)
+    * [.current_line](#Editor+current_line)
+
+<a name="Editor+editor_name"></a>
+
+### editor.editor_name
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+container"></a>
+
+### editor.container
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+work_space"></a>
+
+### editor.work_space
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+symbol_buffer"></a>
+
+### editor.symbol_buffer
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+console"></a>
+
+### editor.console
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+line"></a>
+
+### editor.line
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+current_line"></a>
+
+### editor.current_line
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
 <a name="Char_Class_Generator"></a>
 
 ## Char_Class_Generator : <code>object</code>
@@ -122,14 +169,68 @@ builder function
 **Kind**: inner function  
 **Access:** public  
 **Mamberof**: Char_Class_Generator  
-<a name="Observable"></a>
+<a name="Editor"></a>
 
-## Observable : <code>object</code>
-**Kind**: global namespace  
-**Example**  
-```js
-this.subscribe({some observer});
-```
+## Editor
+**Kind**: global class  
+
+* [Editor](#Editor)
+    * [.editor_name](#Editor+editor_name)
+    * [.container](#Editor+container)
+    * [.work_space](#Editor+work_space)
+    * [.symbol_buffer](#Editor+symbol_buffer)
+    * [.console](#Editor+console)
+    * [.line](#Editor+line)
+    * [.current_line](#Editor+current_line)
+
+<a name="Editor+editor_name"></a>
+
+### editor.editor_name
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+container"></a>
+
+### editor.container
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+work_space"></a>
+
+### editor.work_space
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+symbol_buffer"></a>
+
+### editor.symbol_buffer
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+console"></a>
+
+### editor.console
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+line"></a>
+
+### editor.line
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="Editor+current_line"></a>
+
+### editor.current_line
+**Kind**: instance property of <code>[Editor](#Editor)</code>  
+**Access:** public  
+<a name="subscribe"></a>
+
+## ~subscribe(observer)
+for subscribing observers
+
+**Kind**: inner function  
+**Access:** public  
+**Mamberof**: Observable  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans |
+
 <a name="unsubscribe"></a>
 
 ## ~unsubscribe(observer)

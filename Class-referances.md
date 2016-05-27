@@ -1,8 +1,6 @@
 ## Classes
 
 <dl>
-<dt><a href="#Observable">Observable</a></dt>
-<dd></dd>
 <dt><a href="#Editor">Editor</a> ⇐ <code><a href="#Observable">Observable</a></code></dt>
 <dd><p>this class is creating editor object</p>
 </dd>
@@ -10,9 +8,13 @@
 <dd></dd>
 <dt><a href="#Char_Class_Generator">Char_Class_Generator</a></dt>
 <dd></dd>
+<dt><a href="#Observable">Observable</a></dt>
+<dd></dd>
 <dt><a href="#Key_Observer">Key_Observer</a></dt>
 <dd></dd>
 <dt><a href="#Key_Scope">Key_Scope</a></dt>
+<dd></dd>
+<dt><a href="#Module">Module</a></dt>
 <dd></dd>
 <dt><a href="#Divider">Divider</a></dt>
 <dd></dd>
@@ -38,10 +40,19 @@
 </dd>
 </dl>
 
-<a name="Observable"></a>
+<a name="subscribe"></a>
 
-## Observable
-**Kind**: global class  
+## ~subscribe(observer)
+for subscribing observers
+
+**Kind**: inner function  
+**Access:** public  
+**Mamberof**: Observable  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans |
+
 <a name="Editor"></a>
 
 ## Editor ⇐ <code>[Observable](#Observable)</code>
@@ -256,19 +267,10 @@ builder function
 ```js
 this.subscribe({some observer});
 ```
-<a name="subscribe"></a>
+<a name="Observable"></a>
 
-## ~subscribe(observer)
-for subscribing observers
-
-**Kind**: inner function  
-**Access:** public  
-**Mamberof**: Observable  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans |
-
+## Observable
+**Kind**: global class  
 <a name="unsubscribe"></a>
 
 ## ~unsubscribe(observer)
@@ -401,6 +403,10 @@ Module.getInstance().modules_name = function(options)
                     var module = new Module.getInstance();
                     module.addFunction('8', 'modules_name');
 ```
+<a name="Module"></a>
+
+## Module
+**Kind**: global class  
 <a name="addFunction"></a>
 
 ## ~addFunction(key_combination, function_name)

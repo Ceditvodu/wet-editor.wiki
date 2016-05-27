@@ -1,18 +1,28 @@
 ## Classes
 
 <dl>
+<dt><a href="#Char_Class_Generator">Char_Class_Generator</a></dt>
+<dd></dd>
+<dt><a href="#Observable">Observable</a></dt>
+<dd></dd>
 <dt><a href="#Editor">Editor</a></dt>
+<dd></dd>
+<dt><a href="#Key_Observer">Key_Observer</a></dt>
+<dd></dd>
+<dt><a href="#Key_Scope">Key_Scope</a></dt>
+<dd></dd>
+<dt><a href="#Divider">Divider</a></dt>
 <dd></dd>
 </dl>
 
 ## Objects
 
 <dl>
-<dt><a href="#Observable">Observable</a> : <code>object</code></dt>
-<dd></dd>
 <dt><a href="#Editor">Editor</a> : <code>object</code></dt>
 <dd></dd>
 <dt><a href="#Char_Class_Generator">Char_Class_Generator</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#Observable">Observable</a> : <code>object</code></dt>
 <dd></dd>
 <dt><a href="#Key_Observer">Key_Observer</a> : <code>object</code></dt>
 <dd></dd>
@@ -27,14 +37,19 @@
 </dd>
 </dl>
 
-<a name="Observable"></a>
+<a name="subscribe"></a>
 
-## Observable : <code>object</code>
-**Kind**: global namespace  
-**Example**  
-```js
-this.subscribe({some observer});
-```
+## ~subscribe(observer)
+for subscribing observers
+
+**Kind**: inner function  
+**Access:** public  
+**Mamberof**: Observable  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans |
+
 <a name="Editor"></a>
 
 ## Editor : <code>object</code>
@@ -114,6 +129,10 @@ class_generator
 						.subClass(data.symbol_buffer[index].value)
 						.generate() 
 ```
+<a name="Char_Class_Generator"></a>
+
+## Char_Class_Generator
+**Kind**: global class  
 <a name="mainClass"></a>
 
 ## ~mainClass(user_char)
@@ -169,6 +188,18 @@ builder function
 **Kind**: inner function  
 **Access:** public  
 **Mamberof**: Char_Class_Generator  
+<a name="Observable"></a>
+
+## Observable : <code>object</code>
+**Kind**: global namespace  
+**Example**  
+```js
+this.subscribe({some observer});
+```
+<a name="Observable"></a>
+
+## Observable
+**Kind**: global class  
 <a name="Editor"></a>
 
 ## Editor
@@ -218,19 +249,6 @@ builder function
 ### editor.current_line
 **Kind**: instance property of <code>[Editor](#Editor)</code>  
 **Access:** public  
-<a name="subscribe"></a>
-
-## ~subscribe(observer)
-for subscribing observers
-
-**Kind**: inner function  
-**Access:** public  
-**Mamberof**: Observable  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans |
-
 <a name="unsubscribe"></a>
 
 ## ~unsubscribe(observer)
@@ -274,6 +292,10 @@ calling observers constructors
 | event | <code>event</code> | object that contain event data |
 | condition | <code>String</code> | condition of key: pressed or released |
 
+<a name="Key_Observer"></a>
+
+## Key_Observer
+**Kind**: global class  
 <a name="Key_Scope"></a>
 
 ## Key_Scope : <code>object</code>
@@ -286,6 +308,10 @@ calling observers constructors
 ```js
 var key_scope = Key_Scope.getInstance();
 ```
+<a name="Key_Scope"></a>
+
+## Key_Scope
+**Kind**: global class  
 <a name="keyDown"></a>
 
 ## ~keyDown(e)
@@ -416,6 +442,10 @@ adding arguments before function will be initialized
 ```js
 word.innerHTML = divider.concat(word);
 ```
+<a name="Divider"></a>
+
+## Divider
+**Kind**: global class  
 <a name="divide"></a>
 
 ## ~divide(word) ⇒ <code>String</code>

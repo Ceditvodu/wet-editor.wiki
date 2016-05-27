@@ -26,10 +26,10 @@
 
 <a name="subscribe"></a>
 
-## ~subscribe(observer)
+## .subscribe(observer)
 for subscribing observers
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Observable  
 
@@ -71,10 +71,10 @@ this class is returning string for elements class
 **Copyright**: Ivan Kaduk 2016.  
 <a name="mainClass"></a>
 
-## ~mainClass(user_char)
+## .mainClass(user_char)
 adding main class
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Char_Class_Generator  
 
@@ -84,10 +84,10 @@ adding main class
 
 <a name="subClass"></a>
 
-## ~subClass(user_char)
+## .subClass(user_char)
 adding subclass to main
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Char_Class_Generator  
 
@@ -97,10 +97,10 @@ adding subclass to main
 
 <a name="setPrefix"></a>
 
-## ~setPrefix(user_prefix)
+## .setPrefix(user_prefix)
 setting prefix, which will be adding to every class
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Char_Class_Generator  
 
@@ -110,18 +110,18 @@ setting prefix, which will be adding to every class
 
 <a name="space"></a>
 
-## ~space()
+## .space()
 addpace between classes
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Char_Class_Generator  
 <a name="generate"></a>
 
-## ~generate()
+## .generate()
 builder function
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Char_Class_Generator  
 <a name="Observable"></a>
@@ -132,10 +132,10 @@ standart subject for obsrver
 **Kind**: global class  
 <a name="unsubscribe"></a>
 
-## ~unsubscribe(observer)
+## .unsubscribe(observer)
 for unsubscribing observers
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Observable  
 
@@ -145,10 +145,10 @@ for unsubscribing observers
 
 <a name="publish"></a>
 
-## ~publish(data, counter)
+## .publish(data, counter)
 calling observers constructors
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Observable  
 
@@ -190,10 +190,10 @@ it singelton which contain current key combinations
 **Copyright**: Ivan Kaduk 2016.  
 <a name="keyDown"></a>
 
-## ~keyDown(e)
+## .keyDown(e)
 catching code frome event and adding it to key map, on some action
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Key_Scope  
 
@@ -203,10 +203,10 @@ catching code frome event and adding it to key map, on some action
 
 <a name="keyUp"></a>
 
-## ~keyUp(e)
+## .keyUp(e)
 catching code frome event and removing it to key map, on some action
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Key_Scope  
 
@@ -216,28 +216,28 @@ catching code frome event and removing it to key map, on some action
 
 <a name="getKeyMap"></a>
 
-## ~getKeyMap() ⇒ <code>Array</code>
+## .getKeyMap() ⇒ <code>Array</code>
 return key map
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Returns**: <code>Array</code> - - key map content  
 **Access:** public  
 **Mamberof**: Key_Scope  
 <a name="getStringKeyMap"></a>
 
-## ~getStringKeyMap() ⇒ <code>String</code>
+## .getStringKeyMap() ⇒ <code>String</code>
 return key map like a string
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Returns**: <code>String</code> - - key map content  
 **Access:** public  
 **Mamberof**: Key_Scope  
 <a name="clearKeyMap"></a>
 
-## ~clearKeyMap()
+## .clearKeyMap()
 refreshing key map
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Key_Scope  
 <a name="Module"></a>
@@ -260,10 +260,10 @@ this module need to emulate "backspase" key features
 **Copyright**: Ivan Kaduk 2016.  
 <a name="addFunction"></a>
 
-## ~addFunction(key_combination, function_name)
+## .addFunction(key_combination, function_name)
 this method need for adding new functions and hotkeys for them
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Module  
 
@@ -274,19 +274,19 @@ this method need for adding new functions and hotkeys for them
 
 <a name="dump"></a>
 
-## ~dump() ⇒ <code>Array</code>
+## .dump() ⇒ <code>Array</code>
 list of all hotkeys and functions
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Returns**: <code>Array</code> - - array of hotkeys and functions  
 **Access:** public  
 **Mamberof**: Module  
 <a name="runFunction"></a>
 
-## ~runFunction(combination)
+## .runFunction(combination)
 this function initializing the function according pressed hotkey
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Module  
 
@@ -296,10 +296,10 @@ this function initializing the function according pressed hotkey
 
 <a name="setOptions"></a>
 
-## ~setOptions(user_options)
+## .setOptions(user_options)
 adding arguments before function will be initialized
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Access:** public  
 **Mamberof**: Module  
 
@@ -319,10 +319,10 @@ this class is need to separating character by character or to concate them into 
 **Copyright**: Ivan Kaduk 2016.  
 <a name="divide"></a>
 
-## ~divide(word) ⇒ <code>String</code>
+## .divide(word) ⇒ <code>String</code>
 separating word to a single characters in container
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Returns**: <code>String</code> - - string with html code that containe separated characters  
 **Mamberof**: Divider  
 
@@ -332,10 +332,10 @@ separating word to a single characters in container
 
 <a name="concat"></a>
 
-## ~concat(word) ⇒ <code>String</code>
+## .concat(word) ⇒ <code>String</code>
 joining all separate characters to a one string
 
-**Kind**: inner function  
+**Kind**: instance function  
 **Returns**: <code>String</code> - - string with word  
 **Mamberof**: Divider  
 

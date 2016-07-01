@@ -1,15 +1,22 @@
 ## Classes
 
 <dl>
-<dt><a href="#Key_Observer">Key_Observer</a></dt>
-<dd><p>it is reaction of observer on key event</p>
-</dd>
 <dt><a href="#Editor">Editor</a> ⇐ <code><a href="#Observable">Observable</a></code></dt>
 <dd><p>It is main class with constructor. Need for initialization of 
   work space of code editor.</p>
 </dd>
 <dt><a href="#Char_Class_Generator">Char_Class_Generator</a></dt>
 <dd><p>this class is returning string for elements class</p>
+</dd>
+<dt><a href="#Observable">Observable</a></dt>
+<dd><p>standart subject for obsrver.</p>
+</dd>
+<dt><a href="#Key_Observer">Key_Observer</a></dt>
+<dd><p>it is reaction of observer on key event</p>
+</dd>
+<dt><a href="#Key_Scope">Key_Scope</a></dt>
+<dd><p>it is singelton which contain current key combinations, 
+    and have functional to work with it.</p>
 </dd>
 <dt><a href="#Module">Module</a></dt>
 <dd><p>it is solution that helps to create additional mudules more 
@@ -22,35 +29,19 @@
 <dt><a href="#Director">Director</a></dt>
 <dd><p>This class need for manipulating objects on code editors work space.</p>
 </dd>
-<dt><a href="#Observable">Observable</a></dt>
-<dd><p>standart subject for obsrver.</p>
-</dd>
-<dt><a href="#Key_Scope">Key_Scope</a></dt>
-<dd><p>it is singelton which contain current key combinations, 
-    and have functional to work with it.</p>
-</dd>
 </dl>
 
-<a name="Key_Observer"></a>
+<a name="isWord"></a>
 
-## Key_Observer
-it is reaction of observer on key event
+## .isWord(element) ⇒ <code>bool</code>
+chacking element is it word.
 
-**Kind**: global class  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-<a name="new_Key_Observer_new"></a>
-
-### new Key_Observer(data, scope, index, event, condition)
+**Kind**: instance function  
+**Mamberof**: Director  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| data | <code>[Editor](#Editor)</code> | getting main object |
-| scope | <code>[Key_Scope](#Key_Scope)</code> | key map singelton |
-| index | <code>int</code> | index of current active editor element |
-| event | <code>event</code> | object that contain event data |
-| condition | <code>String</code> | condition of key: pressed or released |
+| element | <code>object</code> | html element for checking. |
 
 <a name="Editor"></a>
 
@@ -85,6 +76,191 @@ this class is returning string for elements class
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
+<a name="mainClass"></a>
+
+## .mainClass(user_char)
+adding main class.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Char_Class_Generator  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| user_char | <code>String</code> | char from cher buffer . |
+
+<a name="subClass"></a>
+
+## .subClass(user_char)
+adding subclass to main class.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Char_Class_Generator  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| user_char | <code>String</code> | char from character buffer. |
+
+<a name="setPrefix"></a>
+
+## .setPrefix(user_prefix)
+setting prefix, which will be adding to every class
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Char_Class_Generator  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| user_prefix | <code>String</code> | prefix for class |
+
+<a name="space"></a>
+
+## .space()
+adding space between classes.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Char_Class_Generator  
+<a name="generate"></a>
+
+## .generate()
+builder function
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Char_Class_Generator  
+<a name="Observable"></a>
+
+## Observable
+standart subject for obsrver.
+
+**Kind**: global class  
+<a name="subscribe"></a>
+
+## .subscribe(observer)
+need for subscribing observers.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Observable  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans. |
+
+<a name="unsubscribe"></a>
+
+## .unsubscribe(observer)
+need for unsubscribing observers.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Observable  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| observer | <code>Object</code> | object wich containe observer instans. |
+
+<a name="publish"></a>
+
+## .publish(data, counter)
+calling observers constructors.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Observable  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| data | <code>Object</code> | some objects collection to do some actions with. |
+| counter | <code>int</code> | index of sub object in data collection. |
+
+<a name="Key_Observer"></a>
+
+## Key_Observer
+it is reaction of observer on key event
+
+**Kind**: global class  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
+<a name="new_Key_Observer_new"></a>
+
+### new Key_Observer(data, scope, index, event, condition)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| data | <code>[Editor](#Editor)</code> | getting main object |
+| scope | <code>[Key_Scope](#Key_Scope)</code> | key map singelton |
+| index | <code>int</code> | index of current active editor element |
+| event | <code>event</code> | object that contain event data |
+| condition | <code>String</code> | condition of key: pressed or released |
+
+<a name="Key_Scope"></a>
+
+## Key_Scope
+it is singelton which contain current key combinations, 
+    and have functional to work with it.
+
+**Kind**: global class  
+**Version**: 1.0.0  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
+<a name="keyDown"></a>
+
+## .keyDown(e)
+catching code frome event and adding it to key map, on some action.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Key_Scope  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| e | <code>object</code> | event which contain code of pressed button. |
+
+<a name="keyUp"></a>
+
+## .keyUp(e)
+catching code frome event and removing it to key map, on some action.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Key_Scope  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| e | <code>object</code> | event which contain code of pressed button. |
+
+<a name="getKeyMap"></a>
+
+## .getKeyMap() ⇒ <code>Array</code>
+return key map.
+
+**Kind**: instance function  
+**Returns**: <code>Array</code> - - key map content.  
+**Access:** public  
+**Mamberof**: Key_Scope  
+<a name="getStringKeyMap"></a>
+
+## .getStringKeyMap() ⇒ <code>String</code>
+return key map like a string.
+
+**Kind**: instance function  
+**Returns**: <code>String</code> - - key map content.  
+**Access:** public  
+**Mamberof**: Key_Scope  
+<a name="clearKeyMap"></a>
+
+## .clearKeyMap()
+refreshing key map.
+
+**Kind**: instance function  
+**Access:** public  
+**Mamberof**: Key_Scope  
 <a name="Module"></a>
 
 ## Module
@@ -97,7 +273,6 @@ it is solution that helps to create additional mudules more
 **Copyright**: Ivan Kaduk 2016.  
 
 * [Module](#Module)
-    * [.down_arrow()](#Module+down_arrow)
     * [.key()](#Module+key)
     * [.backspase()](#Module+backspase)
     * [.left_arrow()](#Module+left_arrow)
@@ -106,21 +281,7 @@ it is solution that helps to create additional mudules more
     * [.delete()](#Module+delete)
     * [.right_arrow()](#Module+right_arrow)
     * [.up_arrow()](#Module+up_arrow)
-
-<a name="Module+down_arrow"></a>
-
-### module.down_arrow()
-this module need to emulate "down arrow" key features.
-
-**Kind**: instance method of <code>[Module](#Module)</code>  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| options.object | <code>object</code> | entity of editors object. |
-| options.index | <code>int</code> | index of current editor element on document. |
+    * [.down_arrow()](#Module+down_arrow)
 
 <a name="Module+key"></a>
 
@@ -242,158 +403,21 @@ this module need to emulate "up arrow" key features.
 | options.object | <code>object</code> | entity of editors object. |
 | options.index | <code>int</code> | index of current editor element on document. |
 
-<a name="Divider"></a>
+<a name="Module+down_arrow"></a>
 
-## Divider
-this class is need to separating character by character or to 
-    concate them into one word.
+### module.down_arrow()
+this module need to emulate "down arrow" key features.
 
-**Kind**: global class  
-**Version**: 1.0.0  
+**Kind**: instance method of <code>[Module](#Module)</code>  
 **Author:** Ivan Kaduk  
 **License**: cc-by-nc-sa 4.0  
 **Copyright**: Ivan Kaduk 2016.  
-<a name="Director"></a>
-
-## Director
-This class need for manipulating objects on code editors work space.
-
-**Kind**: global class  
-**Version**: 1.0.0  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-<a name="new_Director_new"></a>
-
-### new Director(concrete_entity, prefix, active)
 
 | Param | Type | Description |
 | --- | --- | --- |
-| concrete_entity | <code>object</code> | object with work space. |
-| prefix | <code>String</code> | prefix for elements classes. |
-| active | <code>String</code> | cursors active class name. |
+| options.object | <code>object</code> | entity of editors object. |
+| options.index | <code>int</code> | index of current editor element on document. |
 
-**Example**  
-```js
-director.getCursorEntity('active');
-```
-<a name="Observable"></a>
-
-## Observable
-standart subject for obsrver.
-
-**Kind**: global class  
-<a name="Key_Scope"></a>
-
-## Key_Scope
-it is singelton which contain current key combinations, 
-    and have functional to work with it.
-
-**Kind**: global class  
-**Version**: 1.0.0  
-**Author:** Ivan Kaduk  
-**License**: cc-by-nc-sa 4.0  
-**Copyright**: Ivan Kaduk 2016.  
-<a name="generate"></a>
-
-## .generate()
-builder function
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Char_Class_Generator  
-<a name="subscribe"></a>
-
-## .subscribe(observer)
-need for subscribing observers.
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Observable  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans. |
-
-<a name="unsubscribe"></a>
-
-## .unsubscribe(observer)
-need for unsubscribing observers.
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Observable  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| observer | <code>Object</code> | object wich containe observer instans. |
-
-<a name="publish"></a>
-
-## .publish(data, counter)
-calling observers constructors.
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Observable  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| data | <code>Object</code> | some objects collection to do some actions with. |
-| counter | <code>int</code> | index of sub object in data collection. |
-
-<a name="keyDown"></a>
-
-## .keyDown(e)
-catching code frome event and adding it to key map, on some action.
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Key_Scope  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| e | <code>object</code> | event which contain code of pressed button. |
-
-<a name="keyUp"></a>
-
-## .keyUp(e)
-catching code frome event and removing it to key map, on some action.
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Key_Scope  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| e | <code>object</code> | event which contain code of pressed button. |
-
-<a name="getKeyMap"></a>
-
-## .getKeyMap() ⇒ <code>Array</code>
-return key map.
-
-**Kind**: instance function  
-**Returns**: <code>Array</code> - - key map content.  
-**Access:** public  
-**Mamberof**: Key_Scope  
-<a name="getStringKeyMap"></a>
-
-## .getStringKeyMap() ⇒ <code>String</code>
-return key map like a string.
-
-**Kind**: instance function  
-**Returns**: <code>String</code> - - key map content.  
-**Access:** public  
-**Mamberof**: Key_Scope  
-<a name="clearKeyMap"></a>
-
-## .clearKeyMap()
-refreshing key map.
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Key_Scope  
 <a name="addFunction"></a>
 
 ## .addFunction(key_combination, function_name)
@@ -443,19 +467,17 @@ adding arguments before function will be initialized.
 | --- | --- | --- |
 | user_options | <code>Array</code> | array of arguments for function. |
 
-<a name="mainClass"></a>
+<a name="Divider"></a>
 
-## .mainClass(user_char)
-adding main class.
+## Divider
+this class is need to separating character by character or to 
+    concate them into one word.
 
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Char_Class_Generator  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| user_char | <code>String</code> | char from cher buffer . |
-
+**Kind**: global class  
+**Version**: 1.0.0  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
 <a name="divide"></a>
 
 ## .divide(word) ⇒ <code>String</code>
@@ -508,32 +530,30 @@ clean line content from unneccesary elements
 | --- | --- | --- |
 | word | <code>Object</code> | container that contain separated characters with word       that must be exploded. |
 
-<a name="subClass"></a>
+<a name="Director"></a>
 
-## .subClass(user_char)
-adding subclass to main class.
+## Director
+This class need for manipulating objects on code editors work space.
 
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Char_Class_Generator  
+**Kind**: global class  
+**Version**: 1.0.0  
+**Author:** Ivan Kaduk  
+**License**: cc-by-nc-sa 4.0  
+**Copyright**: Ivan Kaduk 2016.  
+<a name="new_Director_new"></a>
 
-| Param | Type | Description |
-| --- | --- | --- |
-| user_char | <code>String</code> | char from character buffer. |
-
-<a name="setPrefix"></a>
-
-## .setPrefix(user_prefix)
-setting prefix, which will be adding to every class
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Char_Class_Generator  
+### new Director(concrete_entity, prefix, active)
 
 | Param | Type | Description |
 | --- | --- | --- |
-| user_prefix | <code>String</code> | prefix for class |
+| concrete_entity | <code>object</code> | object with work space. |
+| prefix | <code>String</code> | prefix for elements classes. |
+| active | <code>String</code> | cursors active class name. |
 
+**Example**  
+```js
+director.getCursorEntity('active');
+```
 <a name="isThereAnyActiveWords"></a>
 
 ## .isThereAnyActiveWords() ⇒ <code>bool</code>
@@ -591,14 +611,6 @@ chacking element is signifer.
 | --- | --- | --- |
 | element | <code>object</code> | html element for checking. |
 
-<a name="space"></a>
-
-## .space()
-adding space between classes.
-
-**Kind**: instance function  
-**Access:** public  
-**Mamberof**: Char_Class_Generator  
 <a name="isParentWord"></a>
 
 ## .isParentWord(element) ⇒ <code>bool</code>
@@ -996,16 +1008,4 @@ searching for an number of char position on wich cursor is stand on
 | --- | --- | --- |
 | cursor | <code>object</code> | entity of cursor. |
 | line | <code>object</code> | line on which we must search a cursor. |
-
-<a name="isWord"></a>
-
-## .isWord(element) ⇒ <code>bool</code>
-chacking element is it word.
-
-**Kind**: instance function  
-**Mamberof**: Director  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| element | <code>object</code> | html element for checking. |
 
